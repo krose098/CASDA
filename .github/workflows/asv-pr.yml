@@ -94,6 +94,7 @@ jobs:
         else
           echo "ASV compare output is not a valid table; skipping formatter."
         fi
+        cp output "${ARTIFACTS_DIR}/output"
       env:
         STEP_URL: "${{ steps.jobs.outputs.html_url }}#step:11:1"
     - name: Upload artifacts (PR number and benchmarks output)
