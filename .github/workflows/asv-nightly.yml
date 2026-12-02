@@ -89,7 +89,7 @@ jobs:
             # Run the benchmarks comparison, but only if results exist for PREV_HASH.
             # (Caches can be empty/evicted; first run after changes will also have no results.)
             if asv show "$PREV_HASH" > /dev/null 2>&1; then
-              asv continuous "$PREV_HASH" "$CURRENT_HASH" --verbose || true
+              asv run "$CURRENT_HASH" --verbose
               asv compare "$PREV_HASH" "$CURRENT_HASH" --sort ratio --verbose
             else
               echo "No ASV results found for $PREV_HASH; skipping asv compare."
